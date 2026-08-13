@@ -12,7 +12,7 @@ def scrape_product_page(product_url):
     
     response = crawling_api.get(product_url, options)
     
-    if response['headers']['pc_status'] == '200':
+    if response['headers']['cb_status'] == '200':
         return response['body'].decode('utf-8')
     else:
         print(f"Failed to fetch product page: {product_url}.")

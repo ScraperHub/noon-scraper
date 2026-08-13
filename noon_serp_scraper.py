@@ -12,7 +12,7 @@ def scrape_noon_search(query, page):
     
     response = crawling_api.get(url, options)
     
-    if response['headers']['pc_status'] == '200':
+    if response['headers']['cb_status'] == '200':
         return response['body'].decode('utf-8')
     else:
         print(f"Failed to fetch page {page}.")
